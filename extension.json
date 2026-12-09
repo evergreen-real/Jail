@@ -1,0 +1,20 @@
+{
+    "name": "Jail",
+    "version": "1.0.0",
+    "author": "evergreen-real, aka EvergreenProgramsoft (barred from editing Wikipedia articles)",
+    "description": "Traps flagged users on a specific jail page and locks their permissions.",
+    "manifest_version": 2,
+    "AutoloadClasses": {
+        "MediaWiki\\Extension\\Jail\\Hooks": "includes/Hooks.php"
+    },
+    "Hooks": {
+        "BeforeInitialize": "MediaWiki\\Extension\\Jail\\Hooks::onBeforeInitialize",
+        "UserAddGroup": "MediaWiki\\Extension\\Jail\\Hooks::onUserAddGroup",
+        "UserRemoveGroup": "MediaWiki\\Extension\\Jail\\Hooks::onUserRemoveGroup"
+    },
+    "config": {
+        "JailPage": {
+            "value": "Project:Jail"
+        }
+    }
+}
