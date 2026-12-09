@@ -1,14 +1,15 @@
 {
     "name": "Jail",
     "version": "1.0.0",
-    "author": "evergreen-real, aka EvergreenProgramsoft (barred from editing Wikipedia articles)",
-    "description": "Traps flagged users on a specific jail page and locks their permissions.",
+    "author": "evergreen-real, aka EvergreenProgramsoft",
+    "description": "Traps flagged users on a specific jail page but lets them chat on the Talk page.",
     "manifest_version": 2,
     "AutoloadClasses": {
         "MediaWiki\\Extension\\Jail\\Hooks": "includes/Hooks.php"
     },
     "Hooks": {
         "BeforeInitialize": "MediaWiki\\Extension\\Jail\\Hooks::onBeforeInitialize",
+        "GetUserPermissionsErrors": "MediaWiki\\Extension\\Jail\\Hooks::onGetUserPermissionsErrors",
         "UserAddGroup": "MediaWiki\\Extension\\Jail\\Hooks::onUserAddGroup",
         "UserRemoveGroup": "MediaWiki\\Extension\\Jail\\Hooks::onUserRemoveGroup"
     },
